@@ -1,0 +1,39 @@
+package main
+
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strings"
+)
+
+func cleanInput(test string) []string {
+	lower := strings.ToLower(test)
+	return strings.Fields(lower)
+}
+
+func repl() error {
+	scanner := bufio.NewScanner(os.Stdin)
+	for true {
+		fmt.Print("Pokedex > ")
+		scanner.Scan()
+		text := scanner.Text()
+		words := cleanInput(text)
+		var firstWord string
+		if len(words) == 0 {
+			firstWord = ""
+		} else {
+			firstWord = words[0]
+		}
+		for name, command := range Commands {
+			if firstWord == name {
+				err := command.callback(&Config)
+				if err != nil {
+					fmt.Println(err.Error())
+				}
+				break
+			}
+		}
+	}
+	return nil
+}
