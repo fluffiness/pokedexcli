@@ -1,4 +1,4 @@
-package main
+package pokeapi
 
 import (
 	"fmt"
@@ -6,7 +6,7 @@ import (
 	"net/http"
 )
 
-func requestGet(url string) ([]byte, error) {
+func RequestGet(url string) ([]byte, error) {
 	res, err := http.Get(url)
 	if err != nil {
 		return []byte{}, err

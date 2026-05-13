@@ -1,43 +1,25 @@
 package main
 
 import (
-	"encoding/json"
 	"fmt"
+
+	"github.com/fluffiness/pokedexcli/internal/pokeapi"
 )
 
-type locationAreaResponse struct {
-	Count    int            `json:"count"`
-	Next     *string        `json:"next"`
-	Previous *string        `json:"previous"`
-	Results  []locationArea `json:"results"`
-}
-
-type locationArea struct {
-	Name string `json:"name"`
-	URL  string `json:"url"`
-}
-
-func processRes(body []byte, cfg *config) error {
-	var response locationAreaResponse
-
-	err := json.Unmarshal(body, &response)
-	if err != nil {
-		return err
-	}
-
-	if response.Next == nil {
+func updateConfig(locationArea pokeapi.LocationAreaResponse, cfg *config) error {
+	if locationArea.Next == nil {
 		cfg.Next = ""
 	} else {
-		cfg.Next = *response.Next
+		cfg.Next = *(locationArea.Next)
 	}
 
-	if response.Previous == nil {
+	if locationArea.Previous == nil {
 		cfg.Previous = ""
 	} else {
-		cfg.Previous = *response.Previous
+		cfg.Previous = *(locationArea.Previous)
 	}
 
-	for _, locationArea := range response.Results {
+	for _, locationArea := range locationArea.Results {
 		fmt.Println(locationArea.Name)
 	}
 	return nil
@@ -50,12 +32,14 @@ func commandMap(cfg *config) error {
 		return nil
 	}
 
-	body, err := requestGet(mapURL)
+	body, err := pokeapi.RequestGet(mapURL)
 	if err != nil {
 		return err
 	}
 
-	err = processRes(body, cfg)
+	locationAreas, err := pokeapi.ProcessRes(body)
+
+	err = updateConfig(locationAreas, cfg)
 	if err != nil {
 		return err
 	}
@@ -70,12 +54,14 @@ func commandMapb(cfg *config) error {
 		return nil
 	}
 
-	body, err := requestGet(mapURL)
+	body, err := pokeapi.RequestGet(mapURL)
 	if err != nil {
 		return err
 	}
 
-	err = processRes(body, cfg)
+	locationAreas, err := pokeapi.ProcessRes(body)
+
+	err = updateConfig(locationAreas, cfg)
 	if err != nil {
 		return err
 	}
