@@ -55,5 +55,20 @@ func getCommands() {
 			description: "Takes location-area name and prints the list of encounterable Pokemons",
 			callback:    commandExplore,
 		},
+		"catch": {
+			name:        "catch",
+			description: "Takes Pokemon name as argument. Throws a ball at the Pokemon",
+			callback:    commandCatch,
+		},
+		"inspect": {
+			name:        "inspect",
+			description: "Takes Pokemon name as argument. Inpects the Pokedex to check if the Pokemon is caught, also prints profile if caught.",
+			callback:    commandInspect,
+		},
+		"pokedex": {
+			name:        "pokedex",
+			description: "Prints all caught Pokemon in Pokedex",
+			callback:    commandPokedex,
+		},
 	}
 }

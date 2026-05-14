@@ -14,8 +14,6 @@ func commandExplore(cfg *config, params []string) error {
 	locArea := params[0]
 	locAreaURL := LocationAreaEndpoint + "/" + locArea
 
-	fmt.Printf("Exploring %s...\n", locArea)
-
 	body, err := pokeapi.CachedRequestGet(locAreaURL, cfg.URLCache)
 	if err != nil {
 		return err

@@ -5,28 +5,16 @@ import (
 	"fmt"
 )
 
-type MapResponse struct {
-	Count    int            `json:"count"`
-	Next     *string        `json:"next"`
-	Previous *string        `json:"previous"`
-	Results  []LocationArea `json:"results"`
-}
+func ParseMap(body []byte) (LocationAreaPage, error) {
+	var locationAreaPage LocationAreaPage
 
-type LocationArea struct {
-	Name string `json:"name"`
-	URL  string `json:"url"`
-}
-
-func ParseMap(body []byte) (MapResponse, error) {
-	var locationAreas MapResponse
-
-	err := json.Unmarshal(body, &locationAreas)
+	err := json.Unmarshal(body, &locationAreaPage)
 	if err != nil {
-		return MapResponse{}, err
+		return LocationAreaPage{}, err
 	}
 
-	for _, locationArea := range locationAreas.Results {
+	for _, locationArea := range locationAreaPage.Results {
 		fmt.Println(locationArea.Name)
 	}
-	return locationAreas, nil
+	return locationAreaPage, nil
 }

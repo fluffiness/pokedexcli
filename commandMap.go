@@ -6,7 +6,7 @@ import (
 	"github.com/fluffiness/pokedexcli/internal/pokeapi"
 )
 
-func updateConfig(locationArea pokeapi.MapResponse, cfg *config) error {
+func updateConfig(locationArea pokeapi.LocationAreaPage, cfg *config) error {
 	if locationArea.Next == nil {
 		cfg.Next = ""
 	} else {
