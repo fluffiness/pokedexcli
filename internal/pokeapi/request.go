@@ -4,6 +4,8 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+
+	"github.com/fluffiness/pokedexcli/internal/pokecache"
 )
 
 func RequestGet(url string) ([]byte, error) {
@@ -19,6 +21,25 @@ func RequestGet(url string) ([]byte, error) {
 	}
 	if err != nil {
 		return []byte{}, err
+	}
+
+	return body, nil
+}
+
+func CachedRequestGet(url string, cache *pokecache.Cache) ([]byte, error) {
+	body, ok := cache.Get(url)
+
+	// if ok {
+	// 	fmt.Println("Cache hit!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
+	// }
+	if !ok {
+		// fmt.Println("Cache miss, making request............................................................")
+		bytes, err := RequestGet(url)
+		body = bytes
+		if err != nil {
+			return []byte{}, err
+		}
+		cache.Add(url, bytes)
 	}
 
 	return body, nil

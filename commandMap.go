@@ -6,7 +6,7 @@ import (
 	"github.com/fluffiness/pokedexcli/internal/pokeapi"
 )
 
-func updateConfig(locationArea pokeapi.LocationAreaResponse, cfg *config) error {
+func updateConfig(locationArea pokeapi.MapResponse, cfg *config) error {
 	if locationArea.Next == nil {
 		cfg.Next = ""
 	} else {
@@ -25,19 +25,19 @@ func updateConfig(locationArea pokeapi.LocationAreaResponse, cfg *config) error 
 	return nil
 }
 
-func commandMap(cfg *config) error {
+func commandMap(cfg *config, params []string) error {
 	mapURL := cfg.Next
 	if mapURL == "" {
 		fmt.Println("you're on the last page")
 		return nil
 	}
 
-	body, err := pokeapi.RequestGet(mapURL)
+	body, err := pokeapi.CachedRequestGet(mapURL, cfg.URLCache)
 	if err != nil {
 		return err
 	}
 
-	locationAreas, err := pokeapi.ProcessRes(body)
+	locationAreas, err := pokeapi.ParseMap(body)
 
 	err = updateConfig(locationAreas, cfg)
 	if err != nil {
@@ -47,19 +47,19 @@ func commandMap(cfg *config) error {
 	return nil
 }
 
-func commandMapb(cfg *config) error {
+func commandMapb(cfg *config, params []string) error {
 	mapURL := cfg.Previous
 	if mapURL == "" {
 		fmt.Println("you're on the first page")
 		return nil
 	}
 
-	body, err := pokeapi.RequestGet(mapURL)
+	body, err := pokeapi.CachedRequestGet(mapURL, cfg.URLCache)
 	if err != nil {
 		return err
 	}
 
-	locationAreas, err := pokeapi.ProcessRes(body)
+	locationAreas, err := pokeapi.ParseMap(body)
 
 	err = updateConfig(locationAreas, cfg)
 	if err != nil {

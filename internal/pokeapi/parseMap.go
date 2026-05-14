@@ -5,7 +5,7 @@ import (
 	"fmt"
 )
 
-type LocationAreaResponse struct {
+type MapResponse struct {
 	Count    int            `json:"count"`
 	Next     *string        `json:"next"`
 	Previous *string        `json:"previous"`
@@ -17,12 +17,12 @@ type LocationArea struct {
 	URL  string `json:"url"`
 }
 
-func ProcessRes(body []byte) (LocationAreaResponse, error) {
-	var locationAreas LocationAreaResponse
+func ParseMap(body []byte) (MapResponse, error) {
+	var locationAreas MapResponse
 
 	err := json.Unmarshal(body, &locationAreas)
 	if err != nil {
-		return LocationAreaResponse{}, err
+		return MapResponse{}, err
 	}
 
 	for _, locationArea := range locationAreas.Results {
